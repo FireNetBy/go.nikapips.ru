@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NikaPips — Rust-стримы с эмоциями</title>
+  <meta name="description" content="NikaPips играет в Rust: деревня, рейды, стройка и живой чат. Смотрите стримы на Twitch.">
+  <meta name="theme-color" content="#0b0911">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://go.nikapips.ru/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="NikaPips">
+  <meta property="og:title" content="NikaPips — Rust-стримы с эмоциями">
+  <meta property="og:description" content="Деревня, рейды, стройка и живой чат. Смотрите Rust-стримы NikaPips на Twitch.">
+  <meta property="og:url" content="https://go.nikapips.ru/">
+  <meta property="og:image" content="https://go.nikapips.ru/assets/img/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NikaPips — Rust-стримы с эмоциями">
+  <meta name="twitter:description" content="Деревня, рейды, стройка и живой чат. Смотрите Rust-стримы NikaPips на Twitch.">
+  <meta name="twitter:image" content="https://go.nikapips.ru/assets/img/og-cover.jpg">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/img/favicon-64.png">
+  <link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png">
+  <link rel="preload" href="./assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/img/hero.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <script src="./assets/js/config.js" defer></script>
+  <script src="./assets/js/main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">К содержанию</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="./" aria-label="NikaPips — на главную">
+        <img src="./assets/img/avatar.webp" width="44" height="44" alt="">
+        <span>NikaPips</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="#about">О стриме</a>
+        <a href="#how">Как смотреть</a>
+        <a href="#schedule">Расписание</a>
+      </nav>
+
+      <a class="button button--small button--primary" href="https://www.twitch.tv/nikapips" target="_blank" rel="noopener noreferrer" data-goal="click_twitch">
+        Смотреть на Twitch
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__glow hero__glow--pink" aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--cyan" aria-hidden="true"></div>
+
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> Rust · живой чат · много эмоций</p>
+          <h1 id="hero-title">Деревня, рейды и <span class="grad">максимум эмоций</span></h1>
+          <p class="hero__lead">NikaPips играет в Rust: строит, рейдит, общается с чатом и громко смеётся над своими провалами. Заходи на Twitch — там всё вживую.</p>
+
+          <div class="hero__actions">
+            <a class="button button--primary button--large" href="https://www.twitch.tv/nikapips" target="_blank" rel="noopener noreferrer" data-goal="click_twitch">
+              Смотреть на Twitch
+              <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="button button--ghost button--large" href="https://t.me/NikaPips" target="_blank" rel="noopener noreferrer" data-goal="click_telegram">
+              Расписание и новости
+            </a>
+          </div>
+
+          <p class="hero__note">Обычно в эфире по пятницам, 18:00–02:00 МСК. Если стрима нет — на Twitch останутся записи и расписание.</p>
+
+          <dl class="stats" aria-label="Коротко о канале">
+            <div class="stat">
+              <dt>600+</dt>
+              <dd>подписчиков Twitch</dd>
+            </div>
+            <div class="stat">
+              <dt>Rust</dt>
+              <dd>основной контент</dd>
+            </div>
+            <div class="stat">
+              <dt>18:00</dt>
+              <dd>старт по пятницам, МСК</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero__visual">
+          <figure class="hero-art">
+            <img src="./assets/img/hero.webp" width="1600" height="900" alt="Иллюстрация NikaPips с геймпадом на фоне мира Rust" fetchpriority="high">
+            <figcaption class="hero-art__caption">
+              <span class="hero-art__tag">Rust-стримы</span>
+              <span class="hero-art__name">NikaPips</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>Rust</span><i></i><span>Рейды</span><i></i><span>Стройка</span><i></i><span>Живой чат</span><i></i><span>Много эмоций</span><i></i>
+        <span>Rust</span><i></i><span>Рейды</span><i></i><span>Стройка</span><i></i><span>Живой чат</span><i></i><span>Много эмоций</span><i></i>
+      </div>
+    </div>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Что происходит в эфире</p>
+          <h2 id="about-title">Это не обзор. Это Rust вживую.</h2>
+          <p class="section-head__lead">Без сценария и монтажа: то, что происходит в игре, сразу превращается в разговор с чатом.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card" data-reveal>
+            <div class="feature-card__top">
+              <span class="feature-card__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M7 8h10a5 5 0 0 1 4.9 6l-.8 4.1a3 3 0 0 1-5.4 1.2L14 16h-4l-1.7 3.3a3 3 0 0 1-5.4-1.2L2.1 14A5 5 0 0 1 7 8Z"/><path d="M8 11v4M6 13h4M16 12h.01M18 14h.01"/></svg>
+              </span>
+              <span class="feature-card__num">01</span>
+            </div>
+            <h3>Rust вживую</h3>
+            <p>Фарм, стройка, рейды и всё, что происходит в игре без монтажа.</p>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <div class="feature-card__top">
+              <span class="feature-card__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8 8 0 0 1-8 7.5H7l-4 2 1.3-5.1A8 8 0 1 1 21 11.5Z"/><path d="M8 11h8M8 14h5"/></svg>
+              </span>
+              <span class="feature-card__num">02</span>
+            </div>
+            <h3>Чат рядом</h3>
+            <p>Пиши, задавай вопросы и реагируй вместе с Никой — тут не смотрят в тишине.</p>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <div class="feature-card__top">
+              <span class="feature-card__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><path d="m12 3 1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15ZM5 3l.9 2.1L8 6l-2.1.9L5 9l-.9-2.1L2 6l2.1-.9L5 3Z"/></svg>
+              </span>
+              <span class="feature-card__num">03</span>
+            </div>
+            <h3>Много эмоций</h3>
+            <p>Громкий смех, неожиданные повороты и честная реакция на происходящее.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--how" id="how" aria-labelledby="how-title">
+      <div class="container how__grid">
+        <div class="how__copy" data-reveal>
+          <p class="eyebrow">Как смотреть</p>
+          <h2 id="how-title">Три шага — и ты в эфире</h2>
+          <p class="section-head__lead">Смотреть можно бесплатно. Аккаунт Twitch понадобится, только если захочешь подписаться и получать уведомления.</p>
+          <a class="button button--primary" href="https://www.twitch.tv/nikapips" target="_blank" rel="noopener noreferrer" data-goal="click_twitch">
+            Открыть Twitch
+            <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+
+        <ol class="steps" data-reveal>
+          <li class="step">
+            <span class="step__num">01</span>
+            <div>
+              <h3>Нажми «Смотреть на Twitch»</h3>
+              <p>Откроется страница канала NikaPips.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step__num">02</span>
+            <div>
+              <h3>Проверь эфир</h3>
+              <p>Если стрим идёт — сразу включай. Если нет — увидишь расписание и записи.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step__num">03</span>
+            <div>
+              <h3>Нажми «Отслеживать»</h3>
+              <p>Так Twitch напомнит о начале следующего стрима.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="schedule" aria-labelledby="schedule-title">
+      <div class="container">
+        <div class="schedule-card" data-reveal>
+          <div class="schedule-card__glow" aria-hidden="true"></div>
+          <div class="schedule-card__content">
+            <p class="eyebrow">Расписание</p>
+            <h2 id="schedule-title">По пятницам.<br><span class="grad">18:00–02:00 МСК</span></h2>
+            <p class="schedule-card__next"><span class="live-dot" aria-hidden="true"></span><span data-stream-status>Ближайший эфир по расписанию — пятница, 18:00 МСК</span></p>
+            <p class="schedule-card__note">Планы иногда меняются — актуальные анонсы и ссылки на эфир в Telegram.</p>
+          </div>
+          <div class="schedule-card__actions">
+            <a class="button button--primary button--large" href="https://www.twitch.tv/nikapips" target="_blank" rel="noopener noreferrer" data-goal="click_twitch">
+              Смотреть на Twitch
+            </a>
+            <a class="button button--outline-light button--large" href="https://t.me/NikaPips" target="_blank" rel="noopener noreferrer" data-goal="click_telegram">
+              Анонсы в Telegram
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="NikaPips — наверх">
+          <img src="./assets/img/avatar.webp" width="40" height="40" alt="">
+          <span>NikaPips</span>
+        </a>
+        <p>Rust-стримы с эмоциями и живым чатом.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Социальные сети">
+        <a href="https://www.twitch.tv/nikapips" target="_blank" rel="noopener noreferrer" data-goal="click_twitch">Twitch</a>
+        <a href="https://t.me/NikaPips" target="_blank" rel="noopener noreferrer" data-goal="click_telegram">Telegram</a>
+        <a href="https://www.tiktok.com/@NikaPips" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://www.youtube.com/@NikaPipsGames" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.instagram.com/nikapips/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </nav>
+    </div>
+
+    <div class="container site-footer__bottom">
+      <span>© 2026 NikaPips</span>
+      <a href="./privacy.html">Политика конфиденциальности</a>
+    </div>
+  </footer>
+
+  <div class="cookie-banner" id="cookie-banner" hidden role="region" aria-label="Уведомление об аналитических cookie">
+    <div class="cookie-banner__text">
+      <strong>Аналитика помогает делать сайт лучше.</strong>
+      <span>Мы используем Яндекс Метрику, чтобы понимать, какие ссылки и блоки полезны. Подробнее — в <a href="./privacy.html">политике конфиденциальности</a>.</span>
+    </div>
+    <div class="cookie-banner__actions">
+      <button class="button button--ghost button--small" type="button" id="cookie-decline">Только необходимое</button>
+      <button class="button button--primary button--small" type="button" id="cookie-accept">Принять</button>
+    </div>
+  </div>
+</body>
+</html>
