@@ -4,7 +4,7 @@
  */
 window.NIKA_CONFIG = Object.freeze({
   // Заполняется после создания счётчика в Яндекс Метрике.
-  metrikaCounterId: "",
+  metrikaCounterId: "115229334",
 
   twitchUrl: "https://www.twitch.tv/nikapips",
   telegramUrl: "https://t.me/NikaPips",
