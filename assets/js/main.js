@@ -100,63 +100,6 @@
     }
   }
 
-  function getSchedule(now) {
-    var weekday = config.schedule.weekdayUtc;
-    var startHour = config.schedule.startHourUtc;
-    var endHour = config.schedule.endHourUtc;
-
-    var start = new Date(
-      Date.UTC(
-        now.getUTCFullYear(),
-        now.getUTCMonth(),
-        now.getUTCDate(),
-        startHour,
-        0,
-        0,
-        0
-      )
-    );
-    var daysAhead = (weekday - now.getUTCDay() + 7) % 7;
-    start = new Date(start.getTime() + daysAhead * 86400000);
-
-    var end = new Date(start.getTime() + (endHour - startHour) * 3600000);
-    var isLiveSlot = now >= start && now < end;
-
-    if (now >= end) {
-      start = new Date(start.getTime() + 7 * 86400000);
-      end = new Date(end.getTime() + 7 * 86400000);
-    }
-
-    return { start: start, end: end, isLiveSlot: isLiveSlot };
-  }
-
-  function formatMskDate(date) {
-    try {
-      return new Intl.DateTimeFormat("ru-RU", {
-        timeZone: "Europe/Moscow",
-        day: "numeric",
-        month: "long"
-      }).format(date);
-    } catch (error) {
-      return date.toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
-    }
-  }
-
-  function updateSchedule() {
-    var now = new Date();
-    var schedule = getSchedule(now);
-    var date = formatMskDate(schedule.start);
-    var status = schedule.isLiveSlot
-      ? "Сейчас по расписанию — время эфира"
-      : "Ближайший эфир по расписанию — " + date + ", 18:00 МСК";
-
-    document.querySelectorAll("[data-stream-status]").forEach(function (element) {
-      element.textContent = status;
-    });
-  }
-
   setupGoals();
   setupConsent();
-  updateSchedule();
-  window.setInterval(updateSchedule, 60000);
 })();
