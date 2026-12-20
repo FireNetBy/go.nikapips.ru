@@ -27,7 +27,7 @@ ID счётчика указан в `assets/js/config.js`. Сами цели с�
 - адаптивный лендинг без внешних библиотек и трекеров;
 - статическое расписание: ежедневные стримы с 18:00 МСК;
 - блок о постоянных розыгрышах скинов;
-- в карточке о розыгрышах ротируются шесть скинов: Glory AK47, Alien Red, xQc Assault Rifle, The Reptile, Sandstorm AK47 и War Machine AK47 (изображения — публичный CDN Steam Community Market, используются как иллюстрация);
+- в карточке о розыгрышах каждые 3 секунды меняются 12 скинов разных типов: винтовки Glory AK47, Alien Red, xQc Assault Rifle, Sandstorm AK47, The Reptile, War Machine AK47; Valentine MP5 и Chrome Bombshell Python; одежда Yellow Racer Hoodie, маска Glowing Skull; камни Gold Rock и Shard of True Ice (изображения — публичный CDN Steam Community Market, используются как иллюстрация);
 - ссылки на Twitch, Telegram и соцсети;
 - цели `click_twitch` и `click_telegram` через Метрику;
 - страница политики конфиденциальности;
