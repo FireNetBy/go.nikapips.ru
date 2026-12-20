@@ -100,6 +100,22 @@
     }
   }
 
+  function setupSkinRotator() {
+    var slides = document.querySelectorAll(".giveaway-slide");
+    if (slides.length < 2) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    var current = 0;
+    window.setInterval(function () {
+      slides[current].classList.remove("is-active");
+      current = (current + 1) % slides.length;
+      slides[current].classList.add("is-active");
+    }, 4500);
+  }
+
   setupGoals();
   setupConsent();
+  setupSkinRotator();
 })();

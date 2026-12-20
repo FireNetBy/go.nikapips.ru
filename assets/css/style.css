@@ -556,7 +556,7 @@ h1 {
 }
 
 .feature-card {
-  min-height: 286px;
+  min-height: 0;
   padding: 27px 25px 29px;
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018));
   border: 1px solid var(--line);
@@ -628,15 +628,18 @@ h1 {
 
 .feature-card--giveaway {
   grid-column: 1 / -1;
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  grid-template-areas: "copy visual";
   align-items: center;
-  gap: 34px;
-  min-height: 236px;
-  padding: 27px 29px;
+  gap: 22px;
+  padding: 27px 30px;
+  overflow: hidden;
 }
 
 .giveaway-copy {
+  grid-area: copy;
   min-width: 0;
 }
 
@@ -662,50 +665,64 @@ h1 {
   margin-top: 0;
 }
 
-.giveaway-prizes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+.giveaway-visual {
+  position: relative;
+  display: flex;
+  grid-area: visual;
+  align-items: center;
+  justify-content: center;
+  min-height: 224px;
+  isolation: isolate;
 }
 
-.giveaway-prize {
+.giveaway-visual::before {
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  z-index: -1;
+  width: 80%;
+  height: 80%;
+  content: "";
+  background: radial-gradient(closest-side, rgba(255, 60, 157, 0.42), rgba(255, 140, 70, 0.11) 55%, transparent 75%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.giveaway-slide {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  min-height: 207px;
+  align-items: center;
+  justify-content: center;
   margin: 0;
-  padding: 11px 18px 14px;
-  overflow: hidden;
-  background:
-    radial-gradient(110% 100% at 50% 12%, rgba(255, 208, 116, 0.2), transparent 62%),
-    linear-gradient(150deg, #2b1b22 0%, #11101a 75%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 18px;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px) scale(0.96);
+  transition: opacity 0.55s ease, transform 0.55s ease, visibility 0s linear 0.55s;
 }
 
-.giveaway-prize:nth-child(2) {
-  background:
-    radial-gradient(110% 100% at 50% 12%, rgba(255, 67, 116, 0.24), transparent 62%),
-    linear-gradient(150deg, #2b1621 0%, #11101a 75%);
+.giveaway-slide.is-active {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 0.55s ease, transform 0.55s ease, visibility 0s;
 }
 
-.giveaway-prize img {
-  width: 100%;
-  height: 155px;
+.giveaway-slide img {
+  width: auto;
+  max-width: 100%;
+  height: 170px;
   object-fit: contain;
-  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.58));
-  transition: transform 0.25s ease;
+  filter: drop-shadow(0 22px 27px rgba(0, 0, 0, 0.6));
 }
 
-.giveaway-prize:hover img {
-  transform: rotate(-3deg) scale(1.04);
-}
-
-.giveaway-prize figcaption {
-  margin-top: 4px;
+.giveaway-slide figcaption {
+  margin-top: 2px;
   color: var(--text);
   font-family: var(--display);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1.35;
   letter-spacing: -0.01em;
@@ -1086,7 +1103,8 @@ h1 {
 
   .feature-card--giveaway {
     grid-template-columns: 1fr;
-    gap: 22px;
+    grid-template-areas: "visual" "copy";
+    gap: 16px;
   }
 
   .how__grid {
@@ -1238,7 +1256,6 @@ h1 {
   }
 
   .feature-card--giveaway {
-    gap: 20px;
     padding: 23px 20px 25px;
   }
 
@@ -1246,22 +1263,16 @@ h1 {
     font-size: 21px;
   }
 
-  .giveaway-prizes {
-    gap: 9px;
+  .giveaway-visual {
+    min-height: 184px;
   }
 
-  .giveaway-prize {
-    min-height: 163px;
-    padding: 8px 10px 11px;
-    border-radius: 15px;
+  .giveaway-slide img {
+    height: 130px;
   }
 
-  .giveaway-prize img {
-    height: 103px;
-  }
-
-  .giveaway-prize figcaption {
-    font-size: 10px;
+  .giveaway-slide figcaption {
+    font-size: 11px;
   }
 
   .step {
