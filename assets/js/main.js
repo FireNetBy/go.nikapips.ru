@@ -3,24 +3,7 @@
 
   var config = window.NIKA_CONFIG || {};
   var counterId = String(config.metrikaCounterId || "").trim();
-  var consentKey = "np_analytics_consent_v1";
   var metrikaLoading = false;
-
-  function storageGet(key) {
-    try {
-      return window.localStorage.getItem(key);
-    } catch (error) {
-      return null;
-    }
-  }
-
-  function storageSet(key, value) {
-    try {
-      window.localStorage.setItem(key, value);
-    } catch (error) {
-      // The site remains usable when storage is blocked.
-    }
-  }
 
   function initMetrika() {
     if (!counterId || metrikaLoading) return;
@@ -60,46 +43,6 @@
     });
   }
 
-  function setupConsent() {
-    var banner = document.getElementById("cookie-banner");
-    if (!banner) return;
-
-    if (!counterId) {
-      banner.hidden = true;
-      return;
-    }
-
-    var consent = storageGet(consentKey);
-    if (consent === "accepted") {
-      initMetrika();
-      return;
-    }
-    if (consent === "declined") {
-      banner.hidden = true;
-      return;
-    }
-
-    banner.hidden = false;
-
-    var accept = document.getElementById("cookie-accept");
-    var decline = document.getElementById("cookie-decline");
-
-    if (accept) {
-      accept.addEventListener("click", function () {
-        storageSet(consentKey, "accepted");
-        banner.hidden = true;
-        initMetrika();
-      });
-    }
-
-    if (decline) {
-      decline.addEventListener("click", function () {
-        storageSet(consentKey, "declined");
-        banner.hidden = true;
-      });
-    }
-  }
-
   function setupSkinRotator() {
     var slides = document.querySelectorAll(".giveaway-slide");
     if (slides.length < 2) return;
@@ -115,7 +58,7 @@
     }, 2000);
   }
 
+  initMetrika();
   setupGoals();
-  setupConsent();
   setupSkinRotator();
 })();
